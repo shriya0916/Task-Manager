@@ -2,7 +2,7 @@ pipeline {
   agent any
   triggers { githubPush() }   // also enable "GitHub hook trigger" in the job
   environment {
-    IMAGE = "YOUR_DOCKERHUB_USER/task-manager"
+    IMAGE = "shriya16/task-manager"
     TAG   = "${env.BUILD_NUMBER}"
   }
   stages {
