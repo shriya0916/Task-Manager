@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Your tasks{% endblock %}{% block body %}
+<h1>Your tasks</h1>
+<p class="sub">{{ done }} of {{ total }} done</p>
+<div class="meter" role="progressbar" aria-valuenow="{{ done }}" aria-valuemax="{{ total }}"><i style="width:{{ (done * 100 // total) if total else 0 }}%"></i></div>
+<form class="add" method="post" action="/tasks">
+<input name="title" placeholder="What needs doing?" maxlength="200" required autofocus aria-label="Task title">
+<button class="primary">Add task</button>
+</form>
+<nav class="tabs">
+<a href="/tasks" class="{{ 'on' if f == 'all' }}">All</a>
+<a href="/tasks?f=open" class="{{ 'on' if f == 'open' }}">Open</a>
+<a href="/tasks?f=done" class="{{ 'on' if f == 'done' }}">Done</a>
+</nav>
+<ul class="list">
+{% for t in tasks %}
+<li class="{{ 'done' if t.done }}">
+<form method="post" action="/tasks/{{ t.id }}/toggle"><button class="check" aria-label="{{ 'Mark as open' if t.done else 'Mark as done' }}"></button></form>
+<span class="title">{{ t.title }}</span>
+<form method="post" action="/tasks/{{ t.id }}/delete"><button class="del" aria-label="Delete task">✕</button></form>
+</li>
+{% else %}
+<li class="empty">{% if f == 'all' %}No tasks yet. Add your first one above.{% else %}No {{ f }} tasks.{% endif %}</li>
+{% endfor %}
+</ul>
+{% endblock %}
