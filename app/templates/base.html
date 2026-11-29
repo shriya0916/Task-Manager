@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Task Manager{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd60a;--y-d:#e6bf00;--k:#111;--paper:#fff;--muted:#4a4a4a;--bad:#8a0017;--r:12px;--sh:4px 4px 0 var(--k)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--y);color:var(--k);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--k)}
+.bar-in{max-width:880px;margin:0 auto;padding:.85rem 1.25rem;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;font-size:1.2rem;letter-spacing:-.03em;color:var(--y)}
+.brand b{color:#fff}
+.who{color:#ddd;font-size:.92rem;display:flex;gap:1rem;align-items:center}
+.who a{color:var(--k);background:var(--y);font-weight:800;text-decoration:none;padding:.3rem .8rem;border-radius:99px}
+.who a:hover{background:#fff}
+main{max-width:640px;margin:0 auto;padding:2.25rem 1.25rem 4rem}
+main.wide{max-width:880px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.02;letter-spacing:-.04em;font-weight:900;margin:0 0 .5rem}
+.sub{margin:0 0 1rem;font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+input{width:100%;padding:.85rem 1rem;font:inherit;border:2px solid var(--k);border-radius:10px;background:var(--paper);color:var(--k)}
+input::placeholder{color:#6b6b6b}
+button{font:inherit;cursor:pointer}
+.primary{background:var(--k);color:var(--y);border:2px solid var(--k);border-radius:10px;padding:.8rem 1.3rem;font-weight:800;box-shadow:3px 3px 0 rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
+.primary:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.primary:active{transform:translate(2px,2px);box-shadow:none}
+/* progress */
+.meter{height:14px;background:var(--paper);border:2px solid var(--k);border-radius:99px;overflow:hidden;margin-bottom:1.5rem}
+.meter i{display:block;height:100%;background:var(--k);transition:width .4s}
+/* add */
+.add{display:flex;gap:.6rem;margin-bottom:1.25rem}
+.add input{flex:1}
+/* filters */
+.tabs{display:flex;gap:.4rem;margin-bottom:.9rem}
+.tabs a{padding:.3rem .95rem;border:2px solid var(--k);border-radius:99px;color:var(--k);text-decoration:none;font-weight:700;font-size:.92rem}
+.tabs a:hover{background:var(--y-d)}
+.tabs a.on{background:var(--k);color:var(--y)}
+/* list */
+.list{list-style:none;margin:0;padding:0;background:var(--paper);border:2px solid var(--k);border-radius:var(--r);box-shadow:var(--sh)}
+.list li{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;border-bottom:2px solid var(--k)}
+.list li:last-child{border-bottom:0}
+.list form{margin:0;display:flex}
+.title{flex:1;word-break:break-word;font-weight:500}
+.check{width:28px;height:28px;border-radius:50%;border:2px solid var(--k);background:var(--paper);position:relative;padding:0}
+.check:hover{background:var(--y)}
+li.done .check{background:var(--k)}
+li.done .check::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid var(--y);border-width:0 3px 3px 0;transform:rotate(45deg)}
+li.done .title{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.del{background:none;border:2px solid transparent;color:var(--k);font-size:1rem;font-weight:800;padding:.2rem .55rem;border-radius:8px}
+.del:hover{background:var(--k);color:var(--y)}
+.empty{display:block!important;text-align:center;color:var(--muted);padding:2.25rem 1rem!important;font-weight:500}
+/* auth */
+.auth{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;padding-top:2rem}
+.auth p.lead{font-size:1.15rem;max-width:32ch;font-weight:500}
+.card{background:var(--paper);border:2px solid var(--k);border-radius:var(--r);padding:1.75rem;box-shadow:var(--sh)}
+.card h2{margin:0 0 1rem;font-size:1.4rem;font-weight:900;letter-spacing:-.02em}
+.card label{display:block;font-weight:800;font-size:.9rem;margin:.9rem 0 .3rem}
+.card .primary{width:100%;margin-top:1.25rem}
+.err{background:#fff0f2;color:var(--bad);border:2px solid var(--bad);border-radius:10px;padding:.55rem .9rem;margin:0 0 .5rem;font-size:.92rem;font-weight:700}
+.alt{text-align:center;margin:1.1rem 0 0;font-size:.92rem}
+.alt a{color:var(--k);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.alt a:hover{background:var(--y)}
+@media(max-width:720px){.auth{grid-template-columns:1fr;gap:1.5rem}.add{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="bar-in">
+<span class="brand">task<b>.</b>manager</span>
+{% if session.uid %}<span class="who">{{ username }}<a href="/logout">Log out</a></span>{% endif %}
+</div></header>
+<main class="{% block mainclass %}{% endblock %}">{% block body %}{% endblock %}</main>
+</body></html>

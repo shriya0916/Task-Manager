@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ 'Create account' if mode == 'register' else 'Log in' }}{% endblock %}
+{% block mainclass %}wide{% endblock %}{% block body %}
+<div class="auth">
+<div>
+<h1>Keep every task in one place.</h1>
+<p class="lead">Add what you need to do, tick it off, and see your progress at a glance.</p>
+</div>
+<div class="card">
+<h2>{{ 'Create your account' if mode == 'register' else 'Log in' }}</h2>
+{% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+<form method="post">
+<label for="u">Username</label><input id="u" name="username" autocomplete="username" required>
+<label for="p">Password</label><input id="p" name="password" type="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" required>
+<button class="primary">{{ 'Create account' if mode == 'register' else 'Log in' }}</button>
+</form>
+<p class="alt">{% if mode == 'register' %}Already have an account? <a href="/login">Log in</a>{% else %}New here? <a href="/register">Create an account</a>{% endif %}</p>
+</div>
+</div>
+{% endblock %}

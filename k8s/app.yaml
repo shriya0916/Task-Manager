@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: task-app, namespace: taskapp}
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector: {matchLabels: {app: task-app}}
+  template:
+    metadata:
+      labels: {app: task-app}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "5000", prometheus.io/path: /metrics}
+    spec:
+      containers:
+        - name: web
+          image: YOUR_DOCKERHUB_USER/task-manager:latest
+          ports: [{containerPort: 5000}]
+          env:
+            - name: DATABASE_URL
+              value: postgresql+psycopg2://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@$(DB_HOST):5432/$(POSTGRES_DB)
+          envFrom:
+            - configMapRef: {name: task-config}
+            - secretRef: {name: task-secret}
+          readinessProbe: {httpGet: {path: /health, port: 5000}, initialDelaySeconds: 5}
+          livenessProbe: {httpGet: {path: /health, port: 5000}, initialDelaySeconds: 15}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: task-app, namespace: taskapp}
+spec:
+  type: NodePort
+  selector: {app: task-app}
+  ports: [{port: 80, targetPort: 5000, nodePort: 30080}]
